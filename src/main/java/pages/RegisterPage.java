@@ -17,7 +17,6 @@ public class RegisterPage extends AbsBasePage {
     private final By USER_PASS = By.xpath("//*[@type='password']");
     private final By BUTTON_SUBMIT = By.cssSelector("button.btn-primary");
     private final By REGISTER_ERROR_BOX = By.cssSelector(".fade");
-    //private final By WISHLIST_LABEL = By.cssSelector(".d-flex>h2");
     private final By REGISTER_LABEL = By.cssSelector("#root>div>h2");
 
     private final Logger log = LogManager.getLogger(RegisterPage.class);
@@ -70,7 +69,6 @@ public class RegisterPage extends AbsBasePage {
             } catch (JavascriptException | NullPointerException e) {
                 System.out.println(e.getMessage());
             }
-            //System.out.println(userEmail + " => " + actualError);
             assertThat(actualError).isNotEqualTo(null);
         }
     }
@@ -90,6 +88,5 @@ public class RegisterPage extends AbsBasePage {
         DBTable userTable = new DBTable();
         userTable.deleteUserByNameDB(name);
     }
-
 
 }

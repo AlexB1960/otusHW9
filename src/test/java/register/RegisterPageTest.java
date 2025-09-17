@@ -2,15 +2,12 @@ package register;
 
 import common.AbsBaseTestSuite;
 import dao.DBTable;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import pages.RegisterPage;
 
 public class RegisterPageTest extends AbsBaseTestSuite {
-    //private final Logger log = LogManager.getLogger(RegisterPageTest.class);
-
     public RegisterPageTest() {
         super.mode = "maximize";
     }
@@ -53,7 +50,7 @@ public class RegisterPageTest extends AbsBaseTestSuite {
         registerPage.fillRegisterForm(userName, userEmail, userPass);
         registerPage.submitRegisterForm();
         registerPage.assertWrongLoginRegisterUser(userName);
-        if (!userPass.equals("Aburlaka_.1-B")) deleteUser(userName);
+        if (!userName.equals("Aburlaka_.1-B")) deleteUser(userName);
     }
 
     //Negative E-mail test
@@ -101,28 +98,10 @@ public class RegisterPageTest extends AbsBaseTestSuite {
         deleteUser(userName);
     }
 
-   /* @AfterAll
-    public static void clearUserDB() {
-        DBTable userTable = new DBTable();
-        userTable.deleteAllUsersLike("aaa%");
-    }*/
-
     public void deleteUser(String name) {
         DBTable userTable = new DBTable();
         userTable.deleteUserByNameDB(name);
     }
 
-/*    public void deleteBarik() {
-        ResultSet rs = null;
-        DBTable userTable = new DBTable();
-        userTable.deleteAllUsersLike("aaa%");
-        rs = userTable.findByUserName("aburlaka");
-        try {
-            System.out.println(rs.getString("username"));
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-
-    }*/
 
 }

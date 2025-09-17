@@ -7,7 +7,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 import pages.LoginPage;
 
 public class GiftPageTest extends AbsBaseTestSuite {
-    //private final Logger log = LogManager.getLogger(GiftPageTest.class);
     private final String login = System.getProperty("login");
     private final String pass = System.getProperty("password");
     private final String MY_WISHLIST = "TEST_WISHLIST_" + login;
@@ -21,7 +20,6 @@ public class GiftPageTest extends AbsBaseTestSuite {
     @CsvSource({
             "Gift N01, The first gift, https://shop.ru/, 1200, https://image.com/image.jpg",
             "Подарок, Подарок на русском, https://mail.ru/, 1000, https://mail.ru/image.jpg",
-            //"Подарок, картинка на русском сайте, https://mail.ru/, 1000, https://картинка.рф/картинка.jpg",
             "Gift N02, Only necessary inputs,,,",
             "Gift N03, All inputs without shopLink,, 200, https://image.com/image.jpg",
             "Gift N04, All inputs without price, https://shop.ru/,, https://image.com/image.jpg",
@@ -48,10 +46,6 @@ public class GiftPageTest extends AbsBaseTestSuite {
                 .fillGiftForm(name, description, shopLink, price, imageLink)
                 .clickSubmitGift()
                 .assertGiftExist(name, description, shopLink, price, imageLink, MY_WISHLIST)
-                /*.reserveGift(name)
-                .assertGiftReserved(name)
-                .unReserveGift(name)
-                .assertGiftUnreserved(name)*/
                 .deleteGiftList()
                 .assertGiftListDeleted();
     }

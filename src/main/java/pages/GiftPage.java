@@ -1,7 +1,6 @@
 package pages;
 
 import dao.DBTable;
-import io.github.bonigarcia.wdm.online.GitHubApi;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.Assertions;
@@ -16,13 +15,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class GiftPage extends AbsBasePage {
     private final By BUTTON_MY_LISTS = By.cssSelector("a.nav-link:nth-child(1)");
     private final By BUTTON_NEW_WISHLIST = By.cssSelector("#root>div>div>button");
-    private final By LABEL_CREATE_NEW_WISHLIST = By.cssSelector(".modal-title");
-    private final By NEW_WISHLIST_NAME = By.xpath("//*[@type='text']");
-    private final By NEW_WISHLIST_DESCRIPTION = By.cssSelector("textarea");
-    private final By BUTTON_CREATE_WISHLIST = By.xpath("//*[@type='submit']");
-    private By LABEL_WISHLIST; // = By.xpath("//*/text()[.='TEST_N001']");
-    private By BUTTON_DELETE_WISHLIST;
-    private By WISHLIST_DESCRIPTION;
 
     private final By LIST_TITLE = By.xpath("//*[@class='mt-5 container']/h2");
     private final By BUTTON_GIFT_ADD = By.xpath("//*[@class='mb-4 btn btn-primary']");
@@ -105,7 +97,6 @@ public class GiftPage extends AbsBasePage {
     }
 
     public GiftPage assertGiftWrongShopLink(String name, String shopLink) {
-        //By FAILED_ADD_GIFT = By.cssSelector(".mt-5.container");
         if (waitForCondition(ExpectedConditions.textToBe(FAILED_ADD_GIFT, "Ошибка: Не удалось добавить подарок"))) {
             assertThat(getElement(FAILED_ADD_GIFT).getText()).isEqualTo("Ошибка: Не удалось добавить подарок");
         } else {
@@ -123,7 +114,6 @@ public class GiftPage extends AbsBasePage {
                 }
             } else {
                 log.info("Была записана неверная ссылка на магазин {} у подарка {}", shopLink, name);
-                //assertThat("false").isEqualTo("true");
             }
         }
         if (waitForCondition(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".btn-close")))) {
@@ -134,7 +124,6 @@ public class GiftPage extends AbsBasePage {
     }
 
     public GiftPage assertGiftWrongPrice(String name, String price) {
-        //By FAILED_ADD_GIFT = By.cssSelector(".mt-5.container");
         if (waitForCondition(ExpectedConditions.textToBe(FAILED_ADD_GIFT, "Ошибка: Не удалось добавить подарок"))) {
             assertThat(getElement(FAILED_ADD_GIFT).getText()).isEqualTo("Ошибка: Не удалось добавить подарок");
         }
@@ -175,66 +164,6 @@ public class GiftPage extends AbsBasePage {
             DBTable dbTable = new DBTable();
             dbTable.deleteWishlistByNameDB(MY_WISHLIST);
             assertThat("false").isEqualTo("GIFT_NAME_IN_LIST");
-        }
-        return this;
-    }
-
-    public GiftPage reserveGift(String name) {
-        BUTTON_GIFT_RESERVE = buttonGiftReserveLocator(name);
-        if (waitForCondition(ExpectedConditions.visibilityOfElementLocated(BUTTON_GIFT_RESERVE))) {
-            JavascriptExecutor js = ((JavascriptExecutor) driver);
-            js.executeScript("window.scrollTo(0, document.body.scrollHeight)");
-            unhide(driver, getElement(BUTTON_GIFT_RESERVE));
-            if (waitForCondition(ExpectedConditions.elementToBeClickable(BUTTON_GIFT_RESERVE))) {
-                getElement(BUTTON_GIFT_RESERVE).click();
-            } else {
-                log.info("Подарок {} содержит некликабельную кнопкку 'Зарезервировать'", name);
-
-            }
-        } else {
-            log.info("Подарок {} не содержит кнопкку 'Зарезервировать'", name);
-        }
-        return this;
-    }
-
-    public GiftPage assertGiftReserved(String name) {
-        GIFT_IS_RESERVED = GiftReserveLocator(name);
-        if (waitForCondition(ExpectedConditions.visibilityOfElementLocated(GIFT_IS_RESERVED))) {
-            if (!getElement(GIFT_IS_RESERVED).getText().equals("Подарок зарезервирован")) {
-                log.info("Не удалось зарезервировать подарок {}", name);
-            }
-            assertThat(getElement(GIFT_IS_RESERVED).getText()).isEqualTo("Подарок зарезервирован");
-        } else {
-            log.info("Нет сообщения 'Подарок зарезервирован' в карточке подарка {}", name);
-        }
-        return this;
-    }
-
-    public GiftPage unReserveGift(String name) {
-        BUTTON_GIFT_RESERVE = buttonGiftReserveLocator(name);
-        if (waitForCondition(ExpectedConditions.visibilityOfElementLocated(BUTTON_GIFT_RESERVE))) {
-            JavascriptExecutor js = ((JavascriptExecutor) driver);
-            js.executeScript("window.scrollTo(0, document.body.scrollHeight)");
-            unhide(driver, getElement(BUTTON_GIFT_RESERVE));
-            if (waitForCondition(ExpectedConditions.elementToBeClickable(BUTTON_GIFT_RESERVE))) {
-                getElement(BUTTON_GIFT_RESERVE).click();
-            } else {
-                log.info("Подарок {} содержит некликабельную кнопкку 'Снять резерв'", name);
-
-            }
-            getElement(BUTTON_GIFT_RESERVE).click();
-        } else {
-            log.info("Подарок {} не содержит кнопкку 'Снять резерв'", name);
-        }
-        return this;
-    }
-
-    public GiftPage assertGiftUnreserved(String name) {
-        GIFT_IS_RESERVED = GiftReserveLocator(name);
-        if (waitForCondition(ExpectedConditions.invisibilityOfElementLocated(GIFT_IS_RESERVED))) {
-            assertThat(notAvailable(GIFT_IS_RESERVED)).isTrue();
-        } else {
-            log.info("Есть сообщение о резерве {} в карточке подарка {}", getElement(GIFT_IS_RESERVED).getText(), name);
         }
         return this;
     }
@@ -295,16 +224,4 @@ public class GiftPage extends AbsBasePage {
         return By.xpath(locatorText);
     }
 
-    public By buttonGiftReserveLocator(String name) {
-        String locatorText = "//*[@class='card-title h5'][contains(text(),'" + name + "')]/following-sibling::div[2]/button";
-        return By.xpath(locatorText);
-    }
-
-    public By GiftReserveLocator(String name) {
-        String locatorText = "//*[@class='card-title h5'][contains(text(),'" + name + "')]/following-sibling::div[2]/small";
-        return By.xpath(locatorText);
-    }
-
-    // shopLink  //*[@class='card-title h5'][contains(text(),'MyGift')]/following-sibling::div/a
-    // imageLink  //*[@class='card-title h5'][contains(text(),'MyGift')]/preceding-sibling::div/img
 }

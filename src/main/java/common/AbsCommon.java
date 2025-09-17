@@ -18,8 +18,6 @@ public abstract class AbsCommon {
         this.driver = driver;
         this.actions = new Actions(driver);
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
-        //PageFactory.initElements(driver, this);
     }
 
     protected WebElement getElement(By locator) {
@@ -28,10 +26,6 @@ public abstract class AbsCommon {
 
     protected List<WebElement> getElements(By locator) {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
-    }
-
-    protected void clickElement(By locator) {
-        getElement(locator).click();
     }
 
     protected boolean isAvailable(By element) {
@@ -90,6 +84,5 @@ public abstract class AbsCommon {
                 + "return true;";
         ((JavascriptExecutor) driver).executeScript(script, element);
     }
-
 
 }

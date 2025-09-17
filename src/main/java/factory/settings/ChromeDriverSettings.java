@@ -28,7 +28,6 @@ public class ChromeDriverSettings implements ISettings {
                 chromeOptions.addArguments("--start-maximized");
             }
         }
-        //chromeOptions.merge(desiredCapabilities);
         return chromeOptions;
     }
 

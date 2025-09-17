@@ -11,7 +11,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class WishlistPage extends AbsBasePage {
-    private final By WISHLIST_LABEL = By.cssSelector(".d-flex>h2");
 
     private final By BUTTON_NEW_WISHLIST = By.cssSelector("#root>div>div>button");
     private final By LABEL_CREATE_NEW_WISHLIST = By.cssSelector(".modal-title");
@@ -115,7 +114,6 @@ public class WishlistPage extends AbsBasePage {
             } catch (JavascriptException | NullPointerException e) {
                 System.out.println(e.getMessage());
             }
-            //System.out.println(userEmail + " => " + actualError);
             assertThat(actualError).isEqualTo("Заполните это поле.");
         } else {
             log.info("Создан невалидный список {}", name);

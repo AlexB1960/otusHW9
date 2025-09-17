@@ -9,7 +9,6 @@ import pages.LoginPage;
 import pages.WishlistPage;
 
 public class WishlistPageTest extends AbsBaseTestSuite {
-    //private final Logger log = LogManager.getLogger(WishlistPageTest.class);
     private final String login = System.getProperty("login");
     private final String pass = System.getProperty("password");
 

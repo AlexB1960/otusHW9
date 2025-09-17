@@ -28,7 +28,6 @@ public class EdgeDriverSettings implements ISettings {
                 edgeOptions.addArguments("--start-maximized");
             }
         }
-        //edgeOptions.merge(desiredCapabilities);
         return edgeOptions;
     }
 }

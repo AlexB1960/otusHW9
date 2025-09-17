@@ -28,7 +28,6 @@ public class FirefoxDriverSettings implements ISettings {
                 firefoxOptions.addArguments("--start-maximized");
             }
         }
-        //firefoxOptions.merge(desiredCapabilities);
         return firefoxOptions;
     }
 }
