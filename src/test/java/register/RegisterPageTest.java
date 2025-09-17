@@ -50,7 +50,7 @@ public class RegisterPageTest extends AbsBaseTestSuite {
         registerPage.fillRegisterForm(userName, userEmail, userPass);
         registerPage.submitRegisterForm();
         registerPage.assertWrongLoginRegisterUser(userName);
-        if (!userName.equals("Aburlaka_.1-B")) deleteUser(userName);
+        deleteUser(userName);
     }
 
     //Negative E-mail test
